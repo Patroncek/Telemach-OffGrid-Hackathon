@@ -2,24 +2,22 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Smartphone, PieChart, Users, Wifi, Tv, TrendingUp } from 'lucide-react-native';
+import { Smartphone, Wifi, Tv, TrendingUp, Watch, Activity, Link } from 'lucide-react-native';
 
 export default function ProfileScreen() {
   
-  // MOCK DATA: Podatki o družini in napravah
   const familyDevices = [
-    { name: 'Očetov iPhone (Ti)', status: 'Master', saving: '2.40', active: '3h 12m' },
+    { name: 'Očetov iPhone', status: 'Master', saving: '2.40', active: '3h 12m' },
     { name: 'Mamin Samsung', status: 'Linked', saving: '1.80', active: '2h 40m' },
-    { name: 'Luka (Sin)', status: 'Linked', saving: '4.50', active: '5h 10m' }, // Otroci zberejo največ :)
+    { name: 'Luka (Sin)', status: 'Linked', saving: '4.50', active: '5h 10m' },
   ];
 
-  const totalSaving = 2.40 + 1.80 + 4.50; // 8.70 EUR
+  const totalSaving = 2.40 + 1.80 + 4.50; 
 
   return (
     <View style={styles.container}>
       <LinearGradient colors={['#101015', '#151520', '#000']} style={styles.background} />
 
-      {/* HEADER */}
       <View style={styles.header}>
          <Text style={styles.title}>MOJ PAKET</Text>
          <Text style={styles.subtitle}>EON PREMIUM DRUŽINA</Text>
@@ -27,24 +25,46 @@ export default function ProfileScreen() {
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         
-        {/* GLAVNA KARTICA: PRIHRANEK */}
+        {/* PRIHRANEK */}
         <View style={styles.masterCard}>
             <View style={styles.cardHeader}>
-                <Text style={styles.cardLabel}>SKUPNI MESEČNI PRIHRANEK</Text>
+                <Text style={styles.cardLabel}>MESEČNI PRIHRANEK</Text>
                 <TrendingUp color="#00C8FF" size={20} />
             </View>
             <Text style={styles.bigPrice}>- {totalSaving.toFixed(2)} €</Text>
             <Text style={styles.desc}>Zmanjšanje na naslednji položnici (03/2026)</Text>
-            
-            <View style={styles.progressBarBg}>
-                <View style={[styles.progressBarFill, {width: '65%'}]} />
-            </View>
-            <Text style={styles.limitText}>Limit paketa: 15.00 € / mesec</Text>
+            <View style={styles.progressBarBg}><View style={[styles.progressBarFill, {width: '65%'}]} /></View>
+            <Text style={styles.limitText}>Limit: 15.00 € / mesec</Text>
         </View>
 
-        {/* POVEZANE NAPRAVE */}
-        <Text style={styles.sectionTitle}>POVEZANE NAPRAVE</Text>
-        
+        {/* --- NOVO: ZDRUŽLJIVE NAPRAVE (EKOSISTEM) --- */}
+        <Text style={styles.sectionTitle}>MOJ EKOSISTEM</Text>
+        <View style={styles.ecosystemCard}>
+            <View style={{flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', width: '100%'}}>
+                {/* Garmin */}
+                <View style={styles.ecoItem}>
+                    <Watch color="#00C8FF" size={24} />
+                    <Text style={styles.ecoText}>Garmin</Text>
+                    <Text style={styles.statusOn}>● Povezano</Text>
+                </View>
+                {/* Apple Health */}
+                <View style={[styles.ecoItem, {opacity: 0.5}]}>
+                    <Activity color="white" size={24} />
+                    <Text style={styles.ecoText}>Apple</Text>
+                    <Text style={styles.statusOff}>Poveži</Text>
+                </View>
+                {/* Strava */}
+                <View style={[styles.ecoItem, {opacity: 0.5}]}>
+                    <Link color="#E6007E" size={24} />
+                    <Text style={styles.ecoText}>Strava</Text>
+                    <Text style={styles.statusOff}>Poveži</Text>
+                </View>
+            </View>
+            <Text style={styles.ecoInfo}>Sinhronizacija podatkov poteka vsakih 15 minut.</Text>
+        </View>
+
+        {/* POVEZANI DRUŽINSKI ČLANI */}
+        <Text style={styles.sectionTitle}>DRUŽINA</Text>
         {familyDevices.map((device, index) => (
             <View key={index} style={styles.deviceRow}>
                 <View style={[styles.iconBox, {backgroundColor: index === 0 ? 'rgba(0,200,255,0.2)' : '#222'}]}>
@@ -52,7 +72,7 @@ export default function ProfileScreen() {
                 </View>
                 <View style={{flex: 1}}>
                     <Text style={styles.deviceName}>{device.name}</Text>
-                    <Text style={styles.deviceStatus}>Fokus danes: {device.active}</Text>
+                    <Text style={styles.deviceStatus}>Fokus: {device.active}</Text>
                 </View>
                 <View style={styles.savingBadge}>
                     <Text style={styles.savingText}>- {device.saving} €</Text>
@@ -60,8 +80,8 @@ export default function ProfileScreen() {
             </View>
         ))}
 
-        {/* INFO O PAKETU */}
-        <Text style={styles.sectionTitle}>MOJE STORITVE</Text>
+        {/* STORITVE */}
+        <Text style={styles.sectionTitle}>AKTIVNE STORITVE</Text>
         <View style={styles.servicesGrid}>
             <View style={styles.serviceCard}>
                 <Wifi size={24} color="#A100FF" style={{marginBottom:10}}/>
@@ -70,13 +90,13 @@ export default function ProfileScreen() {
             </View>
             <View style={styles.serviceCard}>
                 <Tv size={24} color="#E6007E" style={{marginBottom:10}}/>
-                <Text style={styles.serviceTitle}>Televizija</Text>
-                <Text style={styles.serviceSub}>EON Full</Text>
+                <Text style={styles.serviceTitle}>EON TV</Text>
+                <Text style={styles.serviceSub}>Full Paket</Text>
             </View>
             <View style={styles.serviceCard}>
                 <Users size={24} color="#00C8FF" style={{marginBottom:10}}/>
                 <Text style={styles.serviceTitle}>Mobilna</Text>
-                <Text style={styles.serviceSub}>3 Številke</Text>
+                <Text style={styles.serviceSub}>3 SIM</Text>
             </View>
         </View>
 
@@ -96,7 +116,6 @@ const styles = StyleSheet.create({
 
   scrollContent: { paddingHorizontal: 20 },
 
-  // MASTER CARD
   masterCard: { backgroundColor: 'rgba(255,255,255,0.05)', padding: 25, borderRadius: 20, borderWidth: 1, borderColor: '#00C8FF', marginBottom: 30 },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 },
   cardLabel: { color: '#888', fontSize: 12, fontWeight: 'bold' },
@@ -108,6 +127,14 @@ const styles = StyleSheet.create({
   limitText: { color: '#444', fontSize: 10, textAlign: 'right' },
 
   sectionTitle: { color: '#666', fontSize: 12, fontWeight: 'bold', marginBottom: 15, letterSpacing: 1 },
+
+  // ECOSYSTEM (NOVO)
+  ecosystemCard: { backgroundColor: 'rgba(255,255,255,0.03)', padding: 20, borderRadius: 15, marginBottom: 20, borderWidth: 1, borderColor: '#333' },
+  ecoItem: { alignItems: 'center' },
+  ecoText: { color: 'white', fontSize: 12, marginTop: 5, fontWeight: 'bold' },
+  statusOn: { color: '#00FF94', fontSize: 10, marginTop: 2 },
+  statusOff: { color: '#666', fontSize: 10, marginTop: 2 },
+  ecoInfo: { color: '#444', fontSize: 10, textAlign: 'center', marginTop: 15 },
 
   // DEVICES
   deviceRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#1A1A22', padding: 15, borderRadius: 15, marginBottom: 10, borderWidth: 1, borderColor: '#333' },
